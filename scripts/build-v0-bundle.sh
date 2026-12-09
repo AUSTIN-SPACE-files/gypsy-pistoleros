@@ -34,6 +34,7 @@ SOURCES=(
   "css/components/section-rhythm.css"
   "css/components/merch-store.css"
   "css/components/product-page.css"
+  "css/components/calendar.css"
   "css/components/cart-drawer.css"
 )
 
