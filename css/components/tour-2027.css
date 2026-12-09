@@ -22,8 +22,9 @@
 
 /* ── Layout: head / poster / body ──
    Mobile + tablet: one column, poster between subtitle and body.
-   >=1024px: content column (780px) | poster column (340px), gap 32px
-   = 1152px (1200 container - 2 x 24px gutters). */
+   >=1024px: text column (1fr = 768px) | 64px gap | poster column
+   (320px) = 1152px (1200 container - 2 x 24px gutters). Poster spans
+   head + body rows so its top lines up with the label. */
 /* display: grid !important - beats BZ's section display override
    (same reason as homepage sections). */
 #usersite-container .section-tour-2027 {
@@ -38,11 +39,24 @@
 
 @media (min-width: 1024px) {
   #usersite-container .section-tour-2027 {
-    grid-template-columns: minmax(0, 1fr) 340px;
-    grid-template-areas: "head ." "body poster";
-    column-gap: var(--space-8);
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-areas: "head poster" "body poster";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-16);
     align-items: start;
+  }
+
+  #usersite-container .section-tour-2027__poster {
+    align-self: start;
+  }
+
+  /* Shorter lines; the closer panel keeps the full text-column width. */
+  #usersite-container .section-tour-2027__body {
+    max-width: none;
+  }
+
+  #usersite-container .section-tour-2027__body > p {
+    max-width: 68ch;
   }
 }
 
@@ -174,10 +188,10 @@
 }
 
 /* ── Tour poster ──
-   1366x2048 (2:3), shown at <=340px so it is sharp at all sizes.
+   1366x2048 (2:3), shown at <=320px so it is sharp at all sizes.
    Tilted 2.5deg clockwise; the rotated corners extend ~11px sideways
-   and ~7px vertically, inside the section's 24px gutters / 64px top
-   padding. .section-tour-2027 has no overflow or clip-path, so nothing
+   and ~7px vertically. On desktop the column gets 16px end padding so
+   the corners sit clear of the container edge. .section-tour-2027 has no overflow or clip-path, so nothing
    clips them. drop-shadow, not box-shadow. */
 #usersite-container .section-tour-2027__poster {
   width: 100%;
@@ -209,6 +223,8 @@
   #usersite-container .section-tour-2027__poster {
     max-width: none;
     margin: 0;
+    padding-inline-end: var(--space-4);
+    box-sizing: border-box;
   }
 
   #usersite-container .section-tour-2027__poster img.section-tour-2027__poster-img {
@@ -216,9 +232,22 @@
   }
 }
 
+/* Lightbox trigger: BZ featherlight (data-featherlight="image"),
+   the same lightbox BZ uses for calendar popups. No JS of ours. */
+#usersite-container a.section-tour-2027__poster-link {
+  display: block;
+  cursor: zoom-in;
+  border-radius: var(--radius-md);
+}
+
+#usersite-container a.section-tour-2027__poster-link:focus-visible {
+  outline: 2px solid var(--color-accent-pink);
+  outline-offset: 2px;
+}
+
 /* Understated hover: fine pointers, motion allowed only */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  #usersite-container .section-tour-2027__poster:hover img.section-tour-2027__poster-img {
+  #usersite-container .section-tour-2027__poster-link:is(:hover, :focus-visible) img.section-tour-2027__poster-img {
     transform: rotate(0.5deg) scale(1.02);
   }
 }
@@ -235,4 +264,53 @@
     letter-spacing: 0.15em;
     gap: var(--space-2);
   }
+}
+
+
+/* ── Poster lightbox (featherlight, variant gp-poster-lightbox) ──
+   Scoped by data-featherlight-variant, so no other featherlight
+   (calendar popup, store) is affected. */
+.featherlight.gp-poster-lightbox {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+#usersite-container .featherlight.gp-poster-lightbox .featherlight-content,
+.featherlight.gp-poster-lightbox .featherlight-content {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow: visible;
+}
+
+.featherlight.gp-poster-lightbox .featherlight-content img.featherlight-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 92vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+/* Close: same treatment as the calendar popup close */
+#usersite-container .featherlight.gp-poster-lightbox .featherlight-close-icon,
+.featherlight.gp-poster-lightbox .featherlight-close-icon {
+  top: calc(-1 * var(--space-8));
+  right: 0;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--color-text-secondary);
+  font-size: 20px;
+}
+
+#usersite-container .featherlight.gp-poster-lightbox .featherlight-close-icon:is(:hover, :focus-visible),
+.featherlight.gp-poster-lightbox .featherlight-close-icon:is(:hover, :focus-visible) {
+  color: var(--color-text-primary);
 }
