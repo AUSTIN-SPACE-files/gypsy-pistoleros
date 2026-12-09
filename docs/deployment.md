@@ -82,6 +82,33 @@ and paste the resulting URLs here.
 Replace `{ID}` with the actual Bandzoogle file IDs after uploading
 reviews.js and shows.js to Files.
 
+### calendar-table.js (optional enhancement, reversible)
+
+Progressive enhancement for the native BZ Calendar in **table** layout:
+adds an artwork thumbnail column and turns "Get tickets" green for
+off-site ticket events. It fetches each row's popup URL
+(`/go/events/N?...&popup`, light), or for rows with no ticket link the
+event page (`/event/N/N/slug`, ~65KB). Same-origin, max 20 rows,
+cached per session.
+
+All its CSS (calendar.css, "TABLE ENHANCEMENT" block) is gated on
+`table.is-enhanced` / `tr.is-external`, which only the script adds.
+
+**Install:** upload `js/calendar-table.js` to Bandzoogle Files, then add
+this line to Headers & Metatags, after the renderer scripts above
+(`{ID}` = the file ID BZ assigns):
+
+```html
+<script src="https://gypsypistoleros.com/files/{ID}/calendar-table.js" defer></script>
+```
+
+**Update:** replace the file in BZ Files (not a new upload) so the ID
+stays the same; check the tag's ID still matches afterwards.
+
+**Rollback:** delete that one `<script>` line from Headers & Metatags.
+The table reverts to the plain v0 styling immediately; no CSS change
+or commit is needed.
+
 ## Inline runtime (cross-origin / no-Files-upload deployments)
 
 When the deployment target cannot fetch data files from the live

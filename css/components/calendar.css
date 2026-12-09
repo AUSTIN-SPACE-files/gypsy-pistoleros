@@ -469,3 +469,110 @@
   color: #000 !important;
   border-color: transparent !important;
 }
+
+
+/* ==========================================
+   TABLE ENHANCEMENT - requires js/calendar-table.js
+   Every rule here is gated on table.is-enhanced or tr.is-external,
+   which only the script adds. Rollback = remove the script tag; these
+   rules then match nothing. Selectors are (2,6+,4), above the shared
+   pink a.tickets rule (2,3,2) and its hover (2,4,2).
+   ========================================== */
+#usersite-container #page-root section.calendar_feature table.table-style.is-enhanced :is(th, td).event-thumb {
+  width: 72px;
+  padding-right: var(--space-4);
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style.is-enhanced th.event-thumb .event-thumb__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Placeholder block: empty cells (no artwork / no ticket link) keep the
+   column aligned; the image sits on top of it and fades in. */
+#usersite-container #page-root section.calendar_feature table.table-style.is-enhanced td.event-thumb::before {
+  content: '';
+  display: block;
+  width: 56px;
+  aspect-ratio: 2 / 3;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style.is-enhanced td.event-thumb:has(img)::before {
+  display: none;
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style.is-enhanced td.event-thumb img {
+  display: block;
+  width: 56px;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+  background-color: var(--color-bg-secondary);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style.is-enhanced td.event-thumb img.is-loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #usersite-container #page-root section.calendar_feature table.table-style.is-enhanced td.event-thumb img {
+    transition: none;
+  }
+}
+
+/* External tickets: store green (same values as the popup override) */
+#usersite-container #page-root section.calendar_feature table.table-style.is-enhanced tr.is-external a.tickets.button,
+#usersite-container #page-root section.calendar_feature table.table-style.is-enhanced tr.is-external a.tickets.button:visited {
+  background-color: var(--color-accent-green);
+  color: #000;
+  border-color: transparent;
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style.is-enhanced tr.is-external a.tickets.button:hover,
+#usersite-container #page-root section.calendar_feature table.table-style.is-enhanced tr.is-external a.tickets.button:focus-visible,
+#usersite-container #page-root section.calendar_feature table.table-style.is-enhanced tr.is-external a.tickets.button:active {
+  background-color: var(--color-accent-green-dark);
+  color: #000;
+  border-color: transparent;
+}
+
+/* Mobile stacked rows: thumb | details grid */
+@media (max-width: 767px) {
+  #usersite-container #page-root section.calendar_feature table.table-style.is-enhanced tr:not(:has(> th)) {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-items: start;
+  }
+
+  #usersite-container #page-root section.calendar_feature table.table-style.is-enhanced tr > td {
+    grid-column: 2;
+  }
+
+  #usersite-container #page-root section.calendar_feature table.table-style.is-enhanced tr > td.event-thumb {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    width: 64px;
+    padding: 0;
+    margin: 0;
+  }
+
+  #usersite-container #page-root section.calendar_feature table.table-style.is-enhanced td.event-thumb::before,
+  #usersite-container #page-root section.calendar_feature table.table-style.is-enhanced td.event-thumb img {
+    width: 64px;
+  }
+}
