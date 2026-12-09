@@ -55,12 +55,18 @@
    #page-root is the second ID anchor: BZ's theme pins .event-image /
    a.thumbnail-popup / img to 100px with ID-level rules (see
    docs/css-quirks.md double-ID pattern). 200px = BZ's served natural
-   width — the sharp ceiling, do not exceed. */
-#usersite-container #page-root section.calendar_feature .event-detail {
+   width — the sharp ceiling, do not exceed.
+
+   SCOPE from here down: :is(#page-root section.calendar_feature,
+   dialog.featherlight .solo-event-occurrence). The popup is appended
+   inside #usersite-container but outside #page-root; :is() takes its
+   most specific branch, so both contexts get the same double-ID
+   weight and one rule styles list view + popup. */
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-detail {
   display: block;
 }
 
-#usersite-container #page-root section.calendar_feature .event-detail:has(.event-image img) {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-detail:has(.event-image img) {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
   gap: var(--space-8);
@@ -68,23 +74,23 @@
 }
 
 /* No-artwork events: date badge sits at natural size above details */
-#usersite-container #page-root section.calendar_feature .event-image {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-image {
   float: none;
   margin: 0 0 var(--space-3);
 }
 
-#usersite-container #page-root section.calendar_feature .event-image:has(img) {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-image:has(img) {
   width: 200px;
   max-width: 100%;
   margin: 0;
 }
 
-#usersite-container #page-root section.calendar_feature .event-image a.thumbnail-popup {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-image a.thumbnail-popup {
   display: block;
   width: 100%;
 }
 
-#usersite-container #page-root section.calendar_feature .event-image a.thumbnail-popup img {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-image a.thumbnail-popup img {
   display: block;
   width: 100%;
   max-width: 200px;
@@ -94,7 +100,7 @@
 
 
 /* ── Details column: tight vertical rhythm ── */
-#usersite-container section.calendar_feature .event-description {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-description {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -103,12 +109,12 @@
   min-width: 0;
 }
 
-#usersite-container section.calendar_feature .event-description > *,
-#usersite-container section.calendar_feature .event-info-wrapper > * {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-description > *,
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-info-wrapper > * {
   margin-block: 0;
 }
 
-#usersite-container section.calendar_feature .event-info-wrapper {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-info-wrapper {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -116,7 +122,7 @@
 
 
 /* ── Description text ── */
-#usersite-container section.calendar_feature .event-description > p.event-info {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-description > p.event-info {
   font-family: var(--font-body);
   color: var(--color-text-secondary);
   max-width: 65ch;
@@ -124,7 +130,7 @@
 
 
 /* ── Buttons row: Add to cart + Share ── */
-#usersite-container section.calendar_feature .buying-options {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -132,18 +138,21 @@
   margin: 0;
 }
 
-#usersite-container section.calendar_feature .buying-options > div,
-#usersite-container section.calendar_feature .buying-options form.event_ticket {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options > div,
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options form.event_ticket {
   margin: 0;
 }
 
-#usersite-container section.calendar_feature .buying-options > div:not([class]) {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options > div:not([class]) {
   display: contents;
 }
 
-/* Shared box for both buttons — label centred by flex, not by height */
-.not-intro-page #usersite-container section.calendar_feature .buying-options button.button.add-to-cart,
-#usersite-container section.calendar_feature .buying-options a.button.zoogle-share {
+/* Shared box for all calendar buttons — label centred by flex, not by
+   height. Covers add-to-cart, Share, and a.tickets.button ("Get
+   tickets": table rows + external-event popups). */
+.not-intro-page #usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options button.button.add-to-cart,
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options a.button.zoogle-share,
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) a.tickets.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -163,29 +172,35 @@
 }
 
 /* Primary — v0 pink */
-.not-intro-page #usersite-container section.calendar_feature .buying-options button.button.add-to-cart {
+.not-intro-page #usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options button.button.add-to-cart,
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) a.tickets.button,
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) a.tickets.button:visited {
   background-color: var(--color-accent-pink);
   color: #ffffff;
   border: 2px solid transparent;
+  text-decoration: none;
 }
 
-.not-intro-page #usersite-container section.calendar_feature .buying-options button.button.add-to-cart:hover,
-.not-intro-page #usersite-container section.calendar_feature .buying-options button.button.add-to-cart:active {
+.not-intro-page #usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options button.button.add-to-cart:hover,
+.not-intro-page #usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options button.button.add-to-cart:active,
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) a.tickets.button:hover,
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) a.tickets.button:focus-visible,
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) a.tickets.button:active {
   background-color: var(--color-accent-pink-muted);
   color: #ffffff;
   border-color: transparent;
 }
 
 /* Tertiary — outline/ghost */
-#usersite-container section.calendar_feature .buying-options a.button.zoogle-share {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options a.button.zoogle-share {
   background-color: transparent;
   color: var(--color-text-secondary);
   border: 2px solid var(--color-border-subtle);
   text-decoration: none;
 }
 
-#usersite-container section.calendar_feature .buying-options a.button.zoogle-share:hover,
-#usersite-container section.calendar_feature .buying-options a.button.zoogle-share:focus-visible {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options a.button.zoogle-share:hover,
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .buying-options a.button.zoogle-share:focus-visible {
   background-color: transparent;
   color: var(--color-text-primary);
   border-color: var(--color-text-secondary);
@@ -193,11 +208,11 @@
 
 
 /* ── Google Maps: plain text link on its own line ── */
-#usersite-container section.calendar_feature .map-link {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .map-link {
   margin: 0;
 }
 
-#usersite-container section.calendar_feature .map-link a {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .map-link a {
   font-family: var(--font-body);
   font-size: 14px;
   color: var(--color-text-secondary);
@@ -207,7 +222,7 @@
   padding: 0;
 }
 
-#usersite-container section.calendar_feature .map-link a:hover {
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .map-link a:hover {
   color: var(--color-text-primary);
   text-decoration: underline;
 }
@@ -215,12 +230,202 @@
 
 /* ── Mobile: single column, artwork 200px centred ── */
 @media (max-width: 767px) {
-  #usersite-container #page-root section.calendar_feature .event-detail:has(.event-image img) {
+  #usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-detail:has(.event-image img) {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }
 
-  #usersite-container #page-root section.calendar_feature .event-image:has(img) {
+  #usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-image:has(img) {
     margin-inline: auto;
+  }
+}
+
+
+/* ── Titles: kill BZ link blue (list + popup) ── */
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) :is(h1, h2, h3, h4),
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-info-wrapper a,
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-info-wrapper a:visited {
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+#usersite-container :is(#page-root section.calendar_feature, dialog.featherlight .solo-event-occurrence) .event-info-wrapper a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==========================================
+   POPUP (featherlight) — event occurrence only.
+   Featherlight is also used by the store, so everything keys on
+   :has(.solo-event-occurrence).
+   ========================================== */
+#usersite-container dialog.featherlight:has(.solo-event-occurrence) .featherlight-content {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  width: calc(100% - var(--space-8));
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  color: var(--color-text-primary);
+}
+
+#usersite-container dialog.featherlight:has(.solo-event-occurrence) .featherlight-close-icon {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  top: var(--space-2);
+  right: var(--space-2);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--color-text-secondary);
+  font-size: 20px;
+}
+
+#usersite-container dialog.featherlight:has(.solo-event-occurrence) .featherlight-close-icon:hover,
+#usersite-container dialog.featherlight:has(.solo-event-occurrence) .featherlight-close-icon:focus-visible {
+  color: var(--color-text-primary);
+}
+
+#usersite-container dialog.featherlight .solo-event-occurrence .body {
+  min-height: 0;
+  padding: 0;
+}
+
+#usersite-container dialog.featherlight .solo-event-occurrence .event-clear {
+  display: none;
+}
+
+/* External event: a.tickets.button goes off-site -> store green
+   (values from product-page.css add-to-cart: #39ff14 / #000,
+   hover --color-accent-green-dark). :is(#page-root, ...) lifts this
+   to double-ID weight so it beats the shared pink a.tickets rule. */
+#usersite-container :is(#page-root, dialog.featherlight) .solo-event-occurrence a.tickets.button[href^="http"],
+#usersite-container :is(#page-root, dialog.featherlight) .solo-event-occurrence a.tickets.button[href^="http"]:visited {
+  background-color: var(--color-accent-green);
+  color: #000;
+}
+
+#usersite-container :is(#page-root, dialog.featherlight) .solo-event-occurrence a.tickets.button[href^="http"]:hover,
+#usersite-container :is(#page-root, dialog.featherlight) .solo-event-occurrence a.tickets.button[href^="http"]:focus-visible,
+#usersite-container :is(#page-root, dialog.featherlight) .solo-event-occurrence a.tickets.button[href^="http"]:active {
+  background-color: var(--color-accent-green-dark);
+  color: #000;
+}
+
+
+/* ==========================================
+   TABLE LAYOUT
+   BZ ships element-query rules (section[feature-width~="<700"] hides
+   location; [feature-width~="<440"] stacks rows with !important
+   padding). #page-root double-ID beats all non-!important BZ rules.
+   ========================================== */
+#usersite-container #page-root section.calendar_feature table.table-style {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style th {
+  padding: 0 var(--space-4) var(--space-3) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style td {
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: transparent;
+  vertical-align: middle;
+  color: var(--color-text-primary);
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style tr:hover > td {
+  background: transparent;
+  box-shadow: none;
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style td a:not(.button),
+#usersite-container #page-root section.calendar_feature table.table-style td a:not(.button):visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style td.event-date,
+#usersite-container #page-root section.calendar_feature table.table-style td.event-date strong {
+  color: var(--color-text-primary);
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style td.event-name {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style td.event-location {
+  color: var(--color-text-secondary);
+}
+
+#usersite-container #page-root section.calendar_feature table.table-style :is(th.tickets, td.event-tickets) {
+  text-align: right;
+  padding-right: 0;
+  white-space: nowrap;
+}
+
+/* Mobile: stacked cards. BZ's <440 rules force td padding-top/bottom
+   0 !important; spacing here uses tr padding + td margins instead,
+   so no !important needed. */
+@media (max-width: 767px) {
+  #usersite-container #page-root section.calendar_feature table.table-style,
+  #usersite-container #page-root section.calendar_feature table.table-style tbody,
+  #usersite-container #page-root section.calendar_feature table.table-style tr,
+  #usersite-container #page-root section.calendar_feature table.table-style td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #usersite-container #page-root section.calendar_feature table.table-style thead,
+  #usersite-container #page-root section.calendar_feature table.table-style tr:has(> th) {
+    display: none;
+  }
+
+  #usersite-container #page-root section.calendar_feature table.table-style tr {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  #usersite-container #page-root section.calendar_feature table.table-style td {
+    padding-inline: 0;
+    border: 0;
+    margin: 0 0 var(--space-1);
+    text-align: left;
+  }
+
+  #usersite-container #page-root section.calendar_feature table.table-style td.event-location {
+    display: block;
+  }
+
+  #usersite-container #page-root section.calendar_feature table.table-style td.event-tickets {
+    margin: var(--space-3) 0 0;
+    text-align: left;
+  }
+
+  #usersite-container #page-root section.calendar_feature table.table-style td.event-tickets:empty {
+    display: none;
   }
 }
