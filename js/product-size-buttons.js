@@ -41,6 +41,7 @@
     if (!document.querySelector('.website-page-single-feature')) return;
 
     document.querySelectorAll('[data-controller~="cart--salable-item"]').forEach(function (form) {
+      if (form.matches('form.event_ticket') || form.closest('section.calendar_feature, .solo-event-occurrence')) return;
       if (form.dataset.v0SizeDone) return;
 
       var selects = [];
