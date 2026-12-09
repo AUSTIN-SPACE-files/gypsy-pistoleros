@@ -49,33 +49,46 @@
 }
 
 
-/* ── Layout: image | details, only when artwork exists ── */
-#usersite-container section.calendar_feature .event-detail {
+/* ── Layout: artwork | details, only when real artwork exists ──
+   BZ renders a date badge inside .event-image on events with no
+   artwork, so the grid keys on .event-image img, not .event-image.
+   #page-root is the second ID anchor: BZ's theme pins .event-image /
+   a.thumbnail-popup / img to 100px with ID-level rules (see
+   docs/css-quirks.md double-ID pattern). 200px = BZ's served natural
+   width — the sharp ceiling, do not exceed. */
+#usersite-container #page-root section.calendar_feature .event-detail {
   display: block;
 }
 
-#usersite-container section.calendar_feature .event-detail:has(.event-image) {
+#usersite-container #page-root section.calendar_feature .event-detail:has(.event-image img) {
   display: grid;
-  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
+  grid-template-columns: 200px minmax(0, 1fr);
   gap: var(--space-8);
   align-items: start;
 }
 
-#usersite-container section.calendar_feature .event-image {
+/* No-artwork events: date badge sits at natural size above details */
+#usersite-container #page-root section.calendar_feature .event-image {
   float: none;
-  width: auto;
+  margin: 0 0 var(--space-3);
+}
+
+#usersite-container #page-root section.calendar_feature .event-image:has(img) {
+  width: 200px;
+  max-width: 100%;
   margin: 0;
 }
 
-#usersite-container section.calendar_feature .event-image a.thumbnail-popup {
-  display: block;
-}
-
-#usersite-container section.calendar_feature .event-image img {
+#usersite-container #page-root section.calendar_feature .event-image a.thumbnail-popup {
   display: block;
   width: 100%;
+}
+
+#usersite-container #page-root section.calendar_feature .event-image a.thumbnail-popup img {
+  display: block;
+  width: 100%;
+  max-width: 200px;
   height: auto;
-  max-width: none;
   object-fit: contain;
 }
 
@@ -153,14 +166,14 @@
 .not-intro-page #usersite-container section.calendar_feature .buying-options button.button.add-to-cart {
   background-color: var(--color-accent-pink);
   color: #ffffff;
-  border: 2px solid #000;
+  border: 2px solid transparent;
 }
 
 .not-intro-page #usersite-container section.calendar_feature .buying-options button.button.add-to-cart:hover,
 .not-intro-page #usersite-container section.calendar_feature .buying-options button.button.add-to-cart:active {
   background-color: var(--color-accent-pink-muted);
   color: #ffffff;
-  border-color: #000;
+  border-color: transparent;
 }
 
 /* Tertiary — outline/ghost */
@@ -200,16 +213,14 @@
 }
 
 
-/* ── Mobile: single column, artwork centred ── */
+/* ── Mobile: single column, artwork 200px centred ── */
 @media (max-width: 767px) {
-  #usersite-container section.calendar_feature .event-detail:has(.event-image) {
+  #usersite-container #page-root section.calendar_feature .event-detail:has(.event-image img) {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }
 
-  #usersite-container section.calendar_feature .event-image {
-    max-width: 360px;
-    width: 100%;
+  #usersite-container #page-root section.calendar_feature .event-image:has(img) {
     margin-inline: auto;
   }
 }
