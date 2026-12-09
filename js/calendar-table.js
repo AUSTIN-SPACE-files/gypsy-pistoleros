@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  var MAX = 20, TIMEOUT = 8000, KEY = 'gp-cal:';
+  var MAX = 20, TIMEOUT = 8000, KEY = 'gp-cal:', TTL = 15 * 60 * 1000;
 
   // 1) popup URL from the tickets cell (light); 2) rows with no ticket
   // link: the event page via the name link (heavy, ~65KB, same selectors).
@@ -29,12 +29,21 @@
     return KEY + (m ? m[1] : url);
   }
 
+  // Entries are {v: data, t: timestamp}, valid for 15 minutes. Only rows
+  // where artwork WAS found are cached, so artwork added after a visit
+  // shows on the next page load.
   function readCache(k) {
-    try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; }
+    try {
+      var e = JSON.parse(sessionStorage.getItem(k));
+      if (e && e.v && Date.now() - e.t < TTL) return e.v;
+      sessionStorage.removeItem(k);
+    } catch (err) { /* storage unavailable */ }
+    return null;
   }
 
   function writeCache(k, v) {
-    try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* quota / private mode */ }
+    if (!v.img) return;
+    try { sessionStorage.setItem(k, JSON.stringify({ v: v, t: Date.now() })); } catch (e) { /* quota / private mode */ }
   }
 
   function lookup(url) {

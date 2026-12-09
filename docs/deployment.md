@@ -89,7 +89,7 @@ adds an artwork thumbnail column and turns "Get tickets" green for
 off-site ticket events. It fetches each row's popup URL
 (`/go/events/N?...&popup`, light), or for rows with no ticket link the
 event page (`/event/N/N/slug`, ~65KB). Same-origin, max 20 rows,
-cached per session.
+cached 15 min (artwork rows only).
 
 All its CSS (calendar.css, "TABLE ENHANCEMENT" block) is gated on
 `table.is-enhanced` / `tr.is-external`, which only the script adds.
