@@ -13,14 +13,37 @@
    - closer: .section-at-a-glance__pull-quote left rule
    ========================================== */
 
-/* display: block !important - beats BZ's section display override
-   (same reason as homepage sections). */
+/* Container: same width/gutters as the calendar below. */
 #usersite-container .section-tour-2027 {
-  display: block !important;
   max-width: var(--max-width);
   margin: 0 auto;
   padding: var(--space-16) var(--space-6) var(--space-8);
   box-sizing: border-box;
+}
+
+/* ── Layout: head / deck / body ──
+   Mobile + tablet: one column, deck between subtitle and body.
+   >=1024px: content column (max 800px) | deck column (320px). */
+/* display: grid !important - beats BZ's section display override
+   (same reason as homepage sections). */
+#usersite-container .section-tour-2027 {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "deck" "body";
+}
+
+#usersite-container .section-tour-2027__head { grid-area: head; }
+#usersite-container .section-tour-2027__deck { grid-area: deck; }
+#usersite-container .section-tour-2027__body { grid-area: body; }
+
+@media (min-width: 1024px) {
+  #usersite-container .section-tour-2027 {
+    grid-template-columns: minmax(0, var(--content-width)) 320px;
+    grid-template-areas: "head ." "body deck";
+    column-gap: var(--space-8);
+    justify-content: space-between;
+    align-items: start;
+  }
 }
 
 /* ── Label: tagline treatment ── */
@@ -135,6 +158,81 @@
 #usersite-container .section-tour-2027__closer p.section-tour-2027__closer-final {
   color: var(--color-accent-pink);
   margin-top: var(--space-2);
+}
+
+/* ── Flyer deck ──
+   Flyers are 1066x1600 (2:3). Each card is 56% of the deck width;
+   the deck box is 1 : 0.9 so the card (0.84 of deck width tall)
+   plus the rotated corners fit without clipping. Front card
+   (Sheffield, next date) on top. drop-shadow, not box-shadow. */
+#usersite-container .section-tour-2027__deck {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 0.9;
+  margin: 0 auto var(--space-8);
+  outline-offset: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+  #usersite-container .section-tour-2027__deck {
+    max-width: none;
+    margin: 0;
+  }
+}
+
+#usersite-container .section-tour-2027__deck img.section-tour-2027__card {
+  position: absolute;
+  bottom: 0;
+  left: 22%;
+  width: 56%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 1066 / 1600;
+  object-fit: cover;
+  margin: 0;
+  background-color: #000;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+  box-shadow: none;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+  transform-origin: bottom center;
+  transition: transform 250ms ease;
+}
+
+#usersite-container .section-tour-2027__card--back {
+  z-index: 1;
+  transform: translateX(-12%) rotate(-8deg);
+}
+
+#usersite-container .section-tour-2027__card--middle {
+  z-index: 2;
+  transform: none;
+}
+
+#usersite-container .section-tour-2027__card--front {
+  z-index: 3;
+  transform: translateX(12%) rotate(8deg);
+}
+
+/* Spread on hover/focus: fine pointers, motion allowed only */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #usersite-container .section-tour-2027__deck:hover .section-tour-2027__card--back,
+  #usersite-container .section-tour-2027__deck:focus-visible .section-tour-2027__card--back {
+    transform: translateX(-22%) rotate(-12deg);
+  }
+
+  #usersite-container .section-tour-2027__deck:hover .section-tour-2027__card--front,
+  #usersite-container .section-tour-2027__deck:focus-visible .section-tour-2027__card--front {
+    transform: translateX(22%) rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #usersite-container .section-tour-2027__deck img.section-tour-2027__card {
+    transition: none;
+  }
 }
 
 /* ── Mobile ── */
