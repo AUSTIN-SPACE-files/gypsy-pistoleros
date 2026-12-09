@@ -35,6 +35,7 @@ SOURCES=(
   "css/components/merch-store.css"
   "css/components/product-page.css"
   "css/components/calendar.css"
+  "css/components/tour-2027.css"
   "css/components/cart-drawer.css"
 )
 
