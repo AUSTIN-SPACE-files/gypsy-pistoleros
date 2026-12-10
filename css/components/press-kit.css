@@ -767,8 +767,8 @@
   border-radius: var(--radius-lg);
 }
 
-/* Cinzel tracked uppercase, matching the small-label treatment used by
-   .section-live__group-heading below. Scoped through the section class:
+/* Cinzel tracked uppercase small-label treatment. Scoped through the
+   section class:
    a bare class selector here is (0,1,0) and would lose to any
    `.section-recent-live <element>` rule, the trap that silently reset
    __lede to --text-base. */
@@ -799,19 +799,6 @@
 
 .section-live .section-live__dates-intro {
   margin-top: var(--space-6);
-}
-
-/* Cinzel tracked uppercase. Overrides the h3 base in typography.css, which is
-   --font-display at a clamp size; --text-lg (1.125rem) is the floor of the
-   Cinzel tier documented in typography.css. */
-.section-live__group-heading {
-  font-family: var(--font-display-secondary);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-accent-gold);
-  margin: var(--space-8) 0 var(--space-4);
 }
 
 /* Date column is a fixed track so the venues line up down the list; the
@@ -894,4 +881,156 @@
 #usersite-container .press-photos-credit {
   text-align: center;
   margin-top: var(--space-4);
+}
+
+
+/* ==========================================
+   SECTION 17 — UK TOUR 2027 (+ SPECIAL GUESTS) AND COMING NEXT
+   Markup: staging/05_press-kit.html SECTIONS 2A and 3B.
+   Reuses existing patterns rather than adding new ones:
+   - dates list + link: .section-live__dates / .section-live__link
+     (SECTION 9 / 16B, both unscoped)
+   - video: .section-watch__embed (homepage.css, unscoped 16:9 wrapper)
+   - metadata rows: .section-latest-release__metadata (SECTION 4)
+   - pull-quote: .section-at-a-glance__pull-quote (SECTION 2)
+   - poster lightbox: BZ featherlight, gp-poster-lightbox variant
+     (tour-2027.css)
+   Only the layout around them lives here.
+   ========================================== */
+
+.section-tour-epk,
+.section-coming-next {
+  padding: var(--space-16) var(--space-6);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section-tour-epk__subhead {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-8);
+}
+
+/* Poster left, detail right - same proportions as Latest Release */
+.section-tour-epk__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.section-tour-epk__poster {
+  margin: 0 !important;   /* beats BZ #usersite-container figure margin */
+}
+
+.section-tour-epk__poster-link {
+  display: block;
+  cursor: zoom-in;
+  border-radius: var(--radius-md);
+}
+
+.section-tour-epk__poster-link:focus-visible {
+  outline: 2px solid var(--color-accent-pink);
+  outline-offset: 2px;
+}
+
+.section-tour-epk__poster img {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  aspect-ratio: 2667 / 4000;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+}
+
+.section-tour-epk__detail p {
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--color-text-primary);
+  max-width: 68ch;
+}
+
+.section-tour-epk__detail .section-live__dates {
+  margin: var(--space-6) 0;
+}
+
+.section-tour-epk__detail p.section-tour-epk__signoff {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: var(--color-accent-pink);
+  margin-top: var(--space-6);
+}
+
+.section-tour-epk__video {
+  max-width: var(--content-width);
+  margin: var(--space-12) auto 0;
+}
+
+/* Special guests sub-block */
+.section-tour-epk__guests {
+  margin-top: var(--space-16);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.section-tour-epk__guests-heading {
+  text-transform: none;
+  margin-bottom: var(--space-6);
+}
+
+.section-tour-epk__guests-promo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+  margin-bottom: var(--space-8);
+}
+
+.section-tour-epk__guests-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.section-tour-epk__guests-copy p {
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--color-text-primary);
+}
+
+/* Coming Next */
+.section-coming-next__lede {
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--color-text-primary);
+  max-width: 68ch;
+}
+
+.section-coming-next .section-latest-release__metadata {
+  max-width: var(--content-width);
+  margin: var(--space-6) 0;
+}
+
+@media (max-width: 700px) {
+  .section-tour-epk__grid,
+  .section-tour-epk__guests-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .section-tour-epk__poster img {
+    max-width: 260px;
+    margin: 0 auto;
+  }
 }

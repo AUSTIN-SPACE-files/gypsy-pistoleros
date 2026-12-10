@@ -15,6 +15,10 @@ predictable URLs in the format `/files/{file-id}/{filename}`.
 | gp-arches-promo.jpeg  | https://gypsypistoleros.com/files/1413423/gp-arches-promo.jpeg           |
 | gp-sigil.png          | https://gypsypistoleros.com/files/1413427/gp-sigil.png                   |
 | gp-darkfaerietales-album.webp | https://gypsypistoleros.com/files/1413344/gp-darkfaerietales-album.webp |
+| crystal-pistol-promo-2027.jpg (3000x1500) | https://gypsypistoleros.com/files/1453582/crystal-pistol-promo-2027.jpg |
+| gypsy-pistoleros-promo-2027.jpg (3000x1950, Photo: Donardo) | https://gypsypistoleros.com/files/1453583/gypsy-pistoleros-promo-2027.jpg |
+| tour-poster-2027-dates.jpg (2667x4000) | https://gypsypistoleros.com/files/1453585/tour-poster-2027-dates.jpg |
+| press-release-tour-2027.pdf (A4, 3pp) | https://gypsypistoleros.com/files/1453586/press-release-tour-2027.pdf |
 
 Note: file ID 1413345 is the old `.webp` upload of the same hero photo — unreferenced, can be deleted from BZ Files.
 
