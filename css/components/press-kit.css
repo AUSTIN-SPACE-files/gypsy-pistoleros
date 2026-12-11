@@ -1034,3 +1034,42 @@
     margin: 0 auto;
   }
 }
+
+
+/* ==========================================
+   SECTION 18 — EPK DESKTOP TIDY (>=768px only; mobile unchanged)
+   1. At a Glance + Bio used --content-width (800px) while every other
+      EPK section uses --max-width, so left edges staggered. Same
+      container for all; long-read text capped at 70ch, left-aligned.
+   2. Tour dates list: BZ's #usersite-container ul padding/margin beat
+      the unprefixed .section-live__dates reset; re-zero with the ID
+      prefix so dates line up with the paragraphs above.
+   3. Tour video: full content width (same edges as the poster + text
+      grid); 16:9 comes from .section-watch__embed.
+   ========================================== */
+@media (min-width: 768px) {
+  #usersite-container .section-at-a-glance,
+  #usersite-container .section-bio {
+    max-width: var(--max-width);
+  }
+
+  #usersite-container .section-at-a-glance__facts,
+  #usersite-container .section-at-a-glance__pull-quote,
+  #usersite-container .section-bio p {
+    max-width: 70ch;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+  }
+
+  #usersite-container .section-tour-epk ul.section-live__dates {
+    padding-left: 0;
+    margin-left: 0;
+  }
+
+  #usersite-container .section-tour-epk__video {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
