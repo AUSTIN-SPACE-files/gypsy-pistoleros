@@ -631,7 +631,16 @@
 
 @media (max-width: 767px) {
 
-  /* 1. Zero the BZ gutters around our content. */
+  /* 1. Zero the BZ gutters around our content.
+     Outermost layer: BZ's div#container (child of #container-wrapper)
+     carries an 18.75px side margin. Header and hero are 100vw breakouts
+     and the footer is 100vw with its own 24px padding, so none of them
+     depend on this margin. */
+  #usersite-container #container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
   #usersite-container moda-section:is(:has(.page-content), :has(section[class*="section-"]), :has(section.calendar_feature)):not(:has(.site-footer)) .zoogle-columns-inner.site-wrap {
     padding-left: 0 !important;
     padding-right: 0 !important;
@@ -652,9 +661,11 @@
     padding: 48px 20px;
   }
 
-  /* 3. Tour intro (/shows): tighter top under the hero. Bottom keeps
+  /* 3. Tour intro (/shows): tighter top under the hero. Selector
+     repeats the generic rule's [class*] + :not()s plus one class, so it
+     outranks it (2,4,1 vs 2,3,1). Bottom keeps
      its 16px seam to the calendar (tour-2027.css). */
-  #usersite-container #page-root section.section-tour-2027 {
+  #usersite-container #page-root section[class*="section-"].section-tour-2027:not(.section-hero):not(.section-page-hero) {
     padding-top: 32px;
     padding-bottom: var(--space-4);
   }
@@ -667,6 +678,38 @@
 
   #usersite-container #page-root moda-section:has(.section-tour-2027) + moda-section:has(section.calendar_feature) section.calendar_feature {
     padding-top: 48px !important;
+  }
+
+  /* /videos: drop the inner wrapper's 24px sides so text starts at
+     the section's 20px gutter like every other section. */
+  #usersite-container #page-root .section-videos__inner {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* EPK reviews table: stack fully. reviews.css already turns rows into
+     blocks at <=768px, but the table/tbody stay display:table with
+     auto width, so long cells pushed it past the viewport. Make every
+     level a block at 100% and let long words wrap. */
+  #usersite-container #page-root table.reviews-table,
+  #usersite-container #page-root table.reviews-table tbody,
+  #usersite-container #page-root table.reviews-table tr,
+  #usersite-container #page-root table.reviews-table td {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #usersite-container #page-root table.reviews-table thead {
+    display: none;
+  }
+
+  #usersite-container #page-root table.reviews-table tr {
+    padding: var(--space-4) 0;
   }
 
   /* Reading text floor: 15px on mobile. --text-sm (14px) is used for
