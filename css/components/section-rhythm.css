@@ -631,6 +631,39 @@
 
 @media (max-width: 767px) {
 
+  /* 0. Full-bleed breakouts. Every 100vw section uses
+     margin-left: calc(50% - 50vw), which is only correct when its
+     parent is full width AND centred. After the gutter removal the
+     parent was left-aligned but still narrower (BZ #container width),
+     so breakouts landed at x=-26 with a 26px gap on the right.
+     Fix the parent (#container: full width, no padding), then restate
+     a symmetric breakout on every full-bleed element, and clip any
+     sub-pixel overflow as a safety net. */
+  #usersite-container {
+    overflow-x: clip;
+  }
+
+  #usersite-container #container {
+    width: auto !important;
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  #usersite-container section:is(.section-hero, .section-page-hero, [class*="--photo"], .section-videos-hero, .section-shows-hero),
+  #usersite-container .site-footer {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    box-sizing: border-box;
+  }
+
+  /* Tour intro badge: keep it inside the viewport (was x=-3). */
+  #usersite-container #page-root .section-tour-2027__poster img.section-tour-2027__badge {
+    left: 8px;
+  }
+
   /* 1. Zero the BZ gutters around our content.
      Outermost layer: BZ's div#container (child of #container-wrapper)
      carries an 18.75px side margin. Header and hero are 100vw breakouts
