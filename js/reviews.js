@@ -88,7 +88,7 @@
 
   function reviewerCredit(review) {
     if (!review.reviewer_name) return '';
-    return `<cite class="review-card__reviewer">— ${escapeHtml(review.reviewer_name)}</cite>`;
+    return `<cite class="review-card__reviewer">- ${escapeHtml(review.reviewer_name)}</cite>`;
   }
 
   // When neither rating nor reviewer credit exists, the footer slot collapses
