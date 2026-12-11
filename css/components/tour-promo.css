@@ -48,10 +48,10 @@
 #usersite-container a.section-tour-promo__flyer {
   display: block;
   flex: 0 0 auto;
-  width: 72px;
+  width: 104px;
   line-height: 0;
   cursor: zoom-in;
-  transform: rotate(-3deg);
+  transform: rotate(4deg);
   transition: transform 0.2s ease;
 }
 
