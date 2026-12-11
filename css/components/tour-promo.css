@@ -13,7 +13,7 @@
   gap: var(--space-8);
   max-width: var(--max-width);
   margin-inline: auto;
-  padding-inline: var(--space-6);
+  padding: var(--space-16) var(--space-6); /* matches .section-album: 64px block, all widths */
   text-align: center;
 }
 
@@ -65,7 +65,7 @@
     grid-template-columns: 140px minmax(0, 1fr);
     align-items: center;
     justify-items: start;
-    gap: var(--space-12);
+    gap: var(--space-8);            /* 32px emblem-to-text */
     max-width: 960px;
     text-align: left;
   }
