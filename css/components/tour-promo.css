@@ -1,55 +1,33 @@
 /* ==========================================================================
    tour-promo.css - Homepage UK Tour 2027 promo block (.section-tour-promo)
-   Replaces the old "UK Tour 2026" shows-grid section on the homepage.
-   Emblem ring reuses the tour-2027.css badge look (black disc, purple
-   ring, -8deg tilt). Mobile: emblem stacked on top; >=768px: emblem left.
+   Sits straight after the hero. "Option A reversed": text left (1fr),
+   video right (1.4fr) from 768px up; mobile stacks video first.
+   Video reuses .section-watch__embed (16:9, homepage.css).
+   Flyer thumb opens BZ featherlight with the gp-poster-lightbox variant
+   (lightbox styles live in tour-2027.css).
    CTA is <wa-button variant="brand"> (pink primary, site-wide styling).
    ========================================================================== */
 
 #usersite-container .section-tour-promo {
   display: grid;
-  grid-template-columns: 1fr;
-  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "video" "copy";
   gap: var(--space-8);
   max-width: var(--max-width);
   margin-inline: auto;
   padding: var(--space-16) var(--space-6); /* matches .section-album: 64px block, all widths */
-  text-align: center;
 }
 
-#usersite-container .section-tour-promo img.section-tour-promo__emblem {
-  width: 140px;
-  height: 140px;
-  max-width: none;
-  margin: 0;
-  padding: 6px;
-  box-sizing: border-box;
-  object-fit: contain;
-  background-color: #000;
-  border: 2px solid var(--color-accent-purple);
-  border-radius: 50%;
-  box-shadow: none;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7));
-  transform: rotate(-8deg);
-}
+#usersite-container .section-tour-promo__video { grid-area: video; min-width: 0; }
+#usersite-container .section-tour-promo__copy  { grid-area: copy;  min-width: 0; }
 
-#usersite-container .section-tour-promo__label {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent-pink);
-}
-
+/* Same spacing as .section-album__copy h2 (global h2 styling otherwise) */
 #usersite-container .section-tour-promo h2 {
-  margin: 0;
-  font-family: var(--font-display);
+  margin: 0 0 var(--space-2);
 }
 
 #usersite-container .section-tour-promo__subtitle {
-  margin: var(--space-2) 0 var(--space-4);
+  margin: 0 0 var(--space-6);
   font-family: var(--font-display);
   font-style: italic;
   color: var(--color-text-secondary);
@@ -57,20 +35,52 @@
 
 #usersite-container .section-tour-promo__copy > p:not([class]) {
   max-width: 60ch;
-  margin: 0 auto var(--space-6);
+  margin: 0 0 var(--space-6);
+}
+
+#usersite-container .section-tour-promo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+#usersite-container a.section-tour-promo__flyer {
+  display: block;
+  flex: 0 0 auto;
+  width: 72px;
+  line-height: 0;
+  cursor: zoom-in;
+  transform: rotate(-3deg);
+  transition: transform 0.2s ease;
+}
+
+#usersite-container a.section-tour-promo__flyer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  border: 1px solid var(--color-accent-purple);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+#usersite-container a.section-tour-promo__flyer:focus-visible {
+  outline: 2px solid var(--color-accent-pink);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #usersite-container a.section-tour-promo__flyer:hover {
+    transform: rotate(0deg) scale(1.05);
+  }
 }
 
 @media (min-width: 768px) {
   #usersite-container .section-tour-promo {
-    grid-template-columns: 140px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-areas: "copy video";
     align-items: center;
-    justify-items: start;
-    gap: var(--space-8);            /* 32px emblem-to-text */
-    max-width: 960px;
-    text-align: left;
-  }
-
-  #usersite-container .section-tour-promo__copy > p:not([class]) {
-    margin-inline: 0;
+    gap: var(--space-12); /* 48px */
   }
 }
