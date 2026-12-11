@@ -644,6 +644,7 @@
   }
 
   #usersite-container #container {
+    margin-top: 0 !important; /* BZ adds 24px above the page on mobile */
     width: auto !important;
     max-width: none !important;
     padding-left: 0 !important;
@@ -657,6 +658,13 @@
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
     box-sizing: border-box;
+  }
+
+  /* BZ 1px hairlines (bottom + left) on the header container and every
+     content moda-section show as stray lines at the screen edge. */
+  #usersite-container .site-wide-header-container,
+  #usersite-container moda-sections.zoogle-content > moda-section {
+    border: 0 !important;
   }
 
   /* Tour intro badge: keep it inside the viewport (was x=-3). */
