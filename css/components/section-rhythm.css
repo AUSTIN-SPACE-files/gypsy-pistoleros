@@ -479,19 +479,23 @@
   z-index: -1;
 }
 
-/* /shows' native Calendar Feature block (moda-section child 2 of the content
-   container — child 1 is the .page-content block holding the isolated hero,
-   child 3 is the .page-content block holding section-tba onward). This block
-   is what makes /shows satisfy black-first at all: the hero has no live
-   .page-content sibling (section-upcoming is commented out — see the
-   .section-tba::before rule removed from this file), so without banding this
-   calendar dark, nothing on the page continues the hero's fade-to-black. No
-   hairline, matching the hero-adjacent treatment every other page's true
-   first content section gets. If this feature row is ever removed from the
-   Bandzoogle page, /shows loses its black-first section entirely and this
-   parity will need revisiting — nothing else on the page will pick it up
-   automatically. */
-#usersite-container #page-root.website-page-shows #page-content-wrap moda-sections.zoogle-content > moda-section:nth-child(2):not(:has(.page-content)) {
+/* /shows' native Calendar Feature block. Live content-container order
+   (measured via MCP, Dec 2026):
+     1 empty moda-section
+     2 .page-content block holding the isolated hero
+     3 tour intro (bare <section class="section-tour-2027">, no
+       .page-content - replaced the old Rebellion 2026 image_feature)
+     4 Calendar Feature (calendar_feature_1620963, shared calendar)
+     5 .page-content block: section-tba, section-past, section-live,
+       section-booking
+   The calendar (child 4) is banded dark so it continues the hero's
+   fade-to-black and sits dark against section-tba (child 1 of block 5,
+   light). The tour intro (3) is left unbanded on the page's black
+   background, as the image it replaced was. No hairline, matching the
+   hero-adjacent treatment elsewhere. Position-based: if a feature row is
+   added, removed or reordered on /shows, re-measure and update the
+   nth-child index (nothing recalculates itself). */
+#usersite-container #page-root.website-page-shows #page-content-wrap moda-sections.zoogle-content > moda-section:nth-child(4):not(:has(.page-content)) {
   background-color: var(--rhythm-band-dark) !important;
   box-shadow: 0 0 0 100vw var(--rhythm-band-dark) !important;
   clip-path: inset(0 -100vw 0 -100vw) !important;
