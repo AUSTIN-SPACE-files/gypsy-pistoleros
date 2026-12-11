@@ -23,34 +23,50 @@
 /* ── Layout: head / poster / body ──
    Mobile + tablet: one column, poster between subtitle and body.
    >=1024px: text column (1fr = 768px) | 64px gap | poster column
-   (320px) = 1152px (1200 container - 2 x 24px gutters). Poster spans
+   (380px) = 1152px (1200 container - 2 x 24px gutters). Poster spans
    head + body rows so its top lines up with the label. */
 /* display: grid !important - beats BZ's section display override
    (same reason as homepage sections). */
 #usersite-container .section-tour-2027 {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "head" "poster" "body";
+  grid-template-areas: "head" "poster" "body" "closer";
 }
 
 #usersite-container .section-tour-2027__head { grid-area: head; }
 #usersite-container .section-tour-2027__poster { grid-area: poster; }
 #usersite-container .section-tour-2027__body { grid-area: body; }
+#usersite-container .section-tour-2027__closer { grid-area: closer; }
 
 @media (min-width: 1024px) {
   #usersite-container .section-tour-2027 {
-    grid-template-columns: minmax(0, 1fr) 320px;
-    grid-template-areas: "head poster" "body poster";
-    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-areas: "head poster" "body poster" "closer closer";
+    grid-template-rows: auto auto auto;
     column-gap: var(--space-16);
-    align-items: start;
+    align-items: center;
   }
 
+  /* Poster spans head + body and sits vertically centred against them. */
   #usersite-container .section-tour-2027__poster {
-    align-self: start;
+    align-self: center;
   }
 
-  /* Shorter lines; the closer panel keeps the full text-column width. */
+  /* Head hugs the bottom of its row, body the top, so the text block
+     stays together when the poster is taller than the text. */
+  #usersite-container .section-tour-2027__head { align-self: end; }
+  #usersite-container .section-tour-2027__body { align-self: start; }
+
+  /* Closer spans both columns under the text + poster. */
+  #usersite-container .section-tour-2027__closer {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 760px;
+    margin-top: var(--space-12); /* 48px */
+  }
+
+  /* Shorter body lines. */
   #usersite-container .section-tour-2027__body {
     max-width: none;
   }
@@ -188,7 +204,7 @@
 }
 
 /* ── Tour poster ──
-   1366x2048 (2:3), shown at <=320px so it is sharp at all sizes.
+   1366x2048 (2:3), shown at <=380px so it is sharp at all sizes.
    Tilted 2.5deg clockwise; the rotated corners extend ~11px sideways
    and ~7px vertically. On desktop the column gets 16px end padding so
    the corners sit clear of the container edge. .section-tour-2027 has no overflow or clip-path, so nothing
